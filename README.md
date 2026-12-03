@@ -37,3 +37,4 @@ Import this GitHub repo in Vercel → Framework preset **Vite** → Deploy.
 - Contact form currently opens the visitor's email app (mailto). Connect a form service to receive submissions directly.
 - Testimonials, team members and "Our Values" text are placeholders carried over from the old site — replace with real content.
 # Sunpower-EPC-Website
+# Sunpower-EPC-Website
