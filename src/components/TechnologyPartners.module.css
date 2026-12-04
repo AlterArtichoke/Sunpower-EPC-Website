@@ -1,0 +1,125 @@
+/* Matches sunpowerenergy.in: navy #15344E, amber #F6A60E,
+   Titillium Web headings, Archivo body text. */
+
+.section {
+  margin-top: 48px;
+  font-family: Archivo, system-ui, sans-serif;
+}
+
+.intro {
+  font-size: 17px;
+  line-height: 1.6;
+  color: #3a4556;
+  margin: 0 0 28px;
+  max-width: 62ch;
+}
+
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Same treatment as the "Requirements To Install" card:
+   navy panel, amber left border, rounded corners. */
+.group {
+  background: #15344e;
+  border-left: 4px solid #f6a60e;
+  border-radius: 10px;
+  padding: 24px 28px;
+}
+
+.groupHeader {
+  margin-bottom: 18px;
+}
+
+.groupTitle {
+  font-family: "Titillium Web", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+  color: #f6a60e;
+  margin: 0 0 4px;
+}
+
+.groupNote {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #e3e9ef;
+  margin: 0;
+}
+
+.tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.tile {
+  background: #ffffff;
+  border-radius: 8px;
+  height: 76px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* Logos sit in greyscale and turn to full colour on hover. */
+.logo {
+  max-width: 100%;
+  max-height: 44px;
+  object-fit: contain;
+  filter: grayscale(100%);
+  opacity: 0.75;
+  transition: filter 0.25s ease, opacity 0.25s ease;
+}
+
+.tile:hover .logo {
+  filter: grayscale(0%);
+  opacity: 1;
+}
+
+/* Fallback when a logo file is not yet available. */
+.wordmark {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: "Titillium Web", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: #15344e;
+}
+
+@media (max-width: 600px) {
+  .group {
+    padding: 20px;
+  }
+
+  .tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tile {
+    height: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .logo {
+    transition: none;
+  }
+
+  .tile:hover {
+    transform: none;
+  }
+}

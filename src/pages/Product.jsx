@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { FaRegSquareCheck, FaSolarPanel, FaHeadset } from 'react-icons/fa6'
 import { PageBanner } from '../components/Common.jsx'
+import TechnologyPartners from '../components/TechnologyPartners.jsx'
 import usePageTitle from '../usePageTitle.js'
 import { company, products } from '../data/site.jsx'
 
@@ -41,6 +42,8 @@ export default function Product({ product: p }) {
 
             <h2 className="accent-title">Installation Process:</h2>
             <ol className="process">{p.process.map((s) => <li key={s}>{s}</li>)}</ol>
+
+            <TechnologyPartners slug={p.slug} />
           </article>
 
           <aside className="product__side">
