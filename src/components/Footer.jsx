@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer__grid">
         <div className="footer__brand">
-          <img src="/images/brand/logo.svg" alt="SunPower Rooftop Solar" className="footer__logo" />
+          <img src="/images/brand/logo-white.png" alt="Sun Power Solar" className="footer__logo" />
           <ul className="footer__contact">
             <li>
               <FaLocationDot />

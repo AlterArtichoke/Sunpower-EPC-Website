@@ -9,6 +9,7 @@ import Contact from './pages/Contact.jsx'
 import Product from './pages/Product.jsx'
 import NotFound from './pages/NotFound.jsx'
 import { products } from './data/site.jsx'
+import useScrollReveal from './useScrollReveal.js'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -17,11 +18,13 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  const { pathname } = useLocation()
+  useScrollReveal()
   return (
     <>
       <ScrollToTop />
       <Header />
-      <main>
+      <main key={pathname} className="page">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about-us" element={<About />} />

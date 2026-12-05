@@ -1,0 +1,153 @@
+import { useEffect, useRef, useState } from 'react'
+import { FaChevronLeft, FaChevronRight, FaPlay, FaVolumeHigh, FaVolumeXmark } from 'react-icons/fa6'
+import styles from './ReelCarousel.module.css'
+
+/*
+ * Carousel for vertical (phone) videos.
+ * One large video in the centre, the neighbours peeking in smaller on each side.
+ * - Plays (muted) only while the carousel is on screen; when a video ends, the next one slides in.
+ * - Arrows, swipe, dots (which fill up as the current video plays) or clicking a side video to move.
+ * - Tap the centre video to pause/play; the speaker button turns sound on.
+ * Visitors with "reduce motion" turned on get no autoplay; they can tap to play.
+ */
+export default function ReelCarousel({ videos }) {
+  const n = videos.length
+  const [active, setActive] = useState(0)
+  const [inView, setInView] = useState(false)
+  const [muted, setMuted] = useState(true)
+  const [playing, setPlaying] = useState(false)
+  const wrapRef = useRef(null)
+  const videoRefs = useRef([])
+  const dotRefs = useRef([])
+  const touchX = useRef(null)
+
+  const go = (i) => setActive(((i % n) + n) % n)
+
+  // Is the carousel on screen?
+  useEffect(() => {
+    const el = wrapRef.current
+    if (!el) return
+    const obs = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.4 })
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [])
+
+  // New centre video starts as "not playing" until it actually starts.
+  useEffect(() => setPlaying(false), [active])
+
+  // Play the centre video while on screen; pause and rewind the others.
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    videoRefs.current.forEach((v, i) => {
+      if (!v) return
+      if (i === active) {
+        v.muted = muted
+        if (inView && !reduce) v.play().catch(() => {})
+        else if (!inView) v.pause()
+      } else {
+        v.pause()
+        if (v.currentTime) v.currentTime = 0
+        dotRefs.current[i]?.style.setProperty('--p', 0)
+      }
+    })
+  }, [active, inView, muted])
+
+  const togglePlay = () => {
+    const v = videoRefs.current[active]
+    if (!v) return
+    if (v.paused) v.play().catch(() => {})
+    else v.pause()
+  }
+
+  const onTouchStart = (e) => (touchX.current = e.touches[0].clientX)
+  const onTouchEnd = (e) => {
+    if (touchX.current == null) return
+    const dx = e.changedTouches[0].clientX - touchX.current
+    if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1))
+    touchX.current = null
+  }
+
+  return (
+    <div className={styles.reel} ref={wrapRef} aria-roledescription="carousel" aria-label="Project videos">
+      <div className={styles.stage} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+        {videos.map((v, i) => {
+          // Position relative to the active video, wrapping around (…, -1, 0, +1, …)
+          let d = i - active
+          if (d > n / 2) d -= n
+          if (d < -n / 2) d += n
+          const isActive = d === 0
+          const far = Math.abs(d) > 1
+
+          return (
+            <div
+              key={v.src}
+              className={`${styles.card} ${isActive ? styles.active : ''}`}
+              style={{
+                transform: `translateX(${d * 68}%) scale(${isActive ? 1 : 0.78})`,
+                opacity: isActive ? 1 : far ? 0 : 0.6,
+                zIndex: 10 - Math.abs(d),
+                pointerEvents: far ? 'none' : 'auto',
+              }}
+              onClick={() => (isActive ? togglePlay() : go(i))}
+              aria-hidden={!isActive}
+            >
+              <video
+                ref={(el) => (videoRefs.current[i] = el)}
+                src={`${v.src}#t=0.5`}
+                aria-label={v.title}
+                title={v.title}
+                muted
+                playsInline
+                preload="metadata"
+                onPlay={() => isActive && setPlaying(true)}
+                onPause={() => isActive && setPlaying(false)}
+                onEnded={() => isActive && go(i + 1)}
+                onTimeUpdate={(e) => {
+                  const t = e.currentTarget
+                  if (t.duration) dotRefs.current[i]?.style.setProperty('--p', t.currentTime / t.duration)
+                }}
+              />
+              {isActive && !playing && (
+                <span className={styles.playBadge} aria-hidden="true"><FaPlay /></span>
+              )}
+              {isActive && (
+                <button
+                  type="button"
+                  className={styles.sound}
+                  aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    setMuted((m) => !m)
+                  }}
+                >
+                  {muted ? <FaVolumeXmark /> : <FaVolumeHigh />}
+                </button>
+              )}
+            </div>
+          )
+        })}
+
+        <button type="button" className={`${styles.arrow} ${styles.prev}`} aria-label="Previous video" onClick={() => go(active - 1)}>
+          <FaChevronLeft />
+        </button>
+        <button type="button" className={`${styles.arrow} ${styles.next}`} aria-label="Next video" onClick={() => go(active + 1)}>
+          <FaChevronRight />
+        </button>
+      </div>
+
+      <div className={styles.dots}>
+        {videos.map((v, i) => (
+          <button
+            key={v.src}
+            type="button"
+            ref={(el) => (dotRefs.current[i] = el)}
+            className={`${styles.dot} ${i === active ? styles.dotActive : ''}`}
+            aria-label={`Video ${i + 1} of ${n}`}
+            aria-current={i === active}
+            onClick={() => go(i)}
+          />
+        ))}
+      </div>
+    </div>
+  )
+}

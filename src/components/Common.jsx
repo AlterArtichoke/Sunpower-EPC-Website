@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FaChevronRight } from 'react-icons/fa6'
 import { TbSolarElectricity, TbHelmet, TbPigMoney, TbUsersGroup } from 'react-icons/tb'
-import { competencies, stats } from '../data/site.jsx'
+import { competencies, stats, projects } from '../data/site.jsx'
 
 export function Tag({ children, light }) {
   return <span className={`tag ${light ? 'tag--solid' : ''}`}>{children}</span>
@@ -87,7 +87,7 @@ export function Stats() {
     <section className="section stats">
       <div className="container center">
         <Tag>Overview</Tag>
-        <h2 className="title">We Complete 400+ Project Yearly Successfully</h2>
+        <h2 className="title">Sunpower Solar, in numbers</h2>
         <div className="stats__grid">
           {stats.map((s, i) => (
             <div key={s.label} className={`stat ${i === 1 || i === 2 ? 'stat--low' : ''}`}>
@@ -95,7 +95,7 @@ export function Stats() {
                 <CountUp value={s.value} pad={s.pad} />
                 <em>{s.suffix}</em>
               </div>
-              <div className="stat__label">{s.label}</div>
+              <div className="stat__label">{s.label}</div>  
             </div>
           ))}
         </div>
@@ -114,5 +114,27 @@ export function ProjectCard({ p }) {
         <span className="project__loc">Location: {p.location}</span>
       </figcaption>
     </figure>
+  )
+}
+
+// "Proof of work" ticker: a slow, continuous strip of real projects. Pauses on hover.
+export function ProofStrip() {
+  const loop = [...projects, ...projects]
+  return (
+    <section className="proof" aria-label="Projects we have delivered">
+      <div className="container proof__inner">
+        <p className="proof__label">Delivered across Kutch</p>
+        <div className="proof__window">
+          <ul className="proof__track">
+            {loop.map((p, i) => (
+              <li key={i} aria-hidden={i >= projects.length}>
+                <strong>{p.capacity}</strong>
+                <span>{p.name}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
   )
 }

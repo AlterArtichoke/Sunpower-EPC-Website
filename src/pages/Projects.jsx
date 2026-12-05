@@ -12,7 +12,7 @@ export default function Projects() {
           <Tag>Our Projects</Tag>
           <h2 className="title">Our Notable Projects</h2>
           <p className="lead">
-            We have successfully executed over 4000 solar projects across various industries. Some of our key
+            We have successfully executed over 7,000+ solar projects across various industries. Some of our key
             installations include
           </p>
           <div className="projects-grid">

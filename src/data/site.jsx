@@ -24,17 +24,65 @@ export const company = {
 
 export const products = [
   {
+    slug: 'ground-mounted-solar-panels',
+    title: 'Ground Mounted Solar Solutions',
+    cardTitle: 'Ground Mounted Solar Systems',
+    card: 'Our ground-mounted solar systems are ideal for large-scale solar farms. They provide high efficiency and durability in tough conditions for reliable performance.',
+    image: '/images/products/ground-mounted-solar-01.jpg',
+    icon: '/images/products/Ground-Mounted-Solar-Panels-icon.svg',
+    gallery: [
+      '/images/products/ground-mounted-solar-01.jpg',
+      '/images/products/Ground-Mounted-Solar-Panels-02.jpg',
+      '/images/products/Ground-Mounted-Solar-Panels-03.jpg',
+    ],
+    heroVideo: '/videos/ground-hsat-5mw.mp4',
+    videos: [{ src: '/videos/ground-hsat-5mw-2.mp4', title: '5 MW ground-mounted tracker plant' }],
+    headline: 'Power your land, empower your future.',
+    intro:
+      'Ground Mounted Solar Systems are ideal for clients who have unused open land and want to generate large-scale solar energy – either for captive use or to sell back to the grid.',
+    usage: 'Farms, factories, institutional campuses, solar parks, large housing societies, and government lands.',
+    requirements: [
+      'Access to transmission or grid connectivity',
+      'Minimum 3.5 acres of land per MW (can vary)',
+      'Clearance from DISCOMs (we assist you end-to-end)',
+    ],
+    subsidy: (
+      <>
+        Large-scale ground-mounted private-use systems may not receive central subsidies, but{' '}
+        <strong>open access models, net metering, banking options</strong>, and <strong>state-specific incentives</strong>{' '}
+        apply. We offer full assistance with permissions and policies.
+      </>
+    ),
+    benefits: [
+      'Ideal for large energy demands',
+      'Better cooling & efficiency than rooftop systems',
+      'Optimal tilt and direction for maximum yield',
+      'Scalable capacity',
+      'Suitable for remote or high-power areas',
+    ],
+    process: [
+      'Feasibility study & land evaluation',
+      'Regulatory & land approvals',
+      'System design & grid tie-in planning',
+      'Construction & commissioning',
+      'Long-term support & performance tracking',
+    ],
+  },
+  {
     slug: 'industrial-or-commercial-solar-rooftops',
-    title: 'Industrial / Commercial Solar Rooftops',
-    cardTitle: 'Industrial Solar Rooftops',
+    title: 'Industrial Roof-Top Solar',
+    cardTitle: 'Industrial Roof-Top Solar',
     card: 'Optimize space and reduce energy costs with our industrial solar rooftops, helping you achieve energy independence and support a sustainable future.',
-    image: '/images/products/Industrial-or-Commercial-Solar-Rooftops.jpg',
+    image: '/images/projects/bharat-foods.jpg',
     icon: '/images/products/Industrial-or-Commercial-Solar-Rooftops-icon.svg',
     gallery: [
-      '/images/products/Industrial-or-Commercial-Solar-Rooftops-01.jpg',
+      '/images/products/industrial-solar-01.jpg',
       '/images/products/Industrial-or-Commercial-Solar-Rooftops-02.jpg',
       '/images/products/Industrial-or-Commercial-Solar-Rooftops-03.jpg',
     ],
+    heroVideo: '/videos/industrial-solar.mp4',
+    // Vertical video shown in the sidebar, under "Contact Us"
+    sideVideo: { src: '/videos/commercial-solar-2.mp4', title: 'Commercial rooftop installation' },
     headline: 'Let your business grow under the power of the sun',
     intro:
       'Our Industrial and Commercial Rooftop solutions are engineered to handle large-scale energy demands for factories, offices, warehouses, malls, educational institutions, and more.',
@@ -68,59 +116,22 @@ export const products = [
     ],
   },
   {
-    slug: 'ground-mounted-solar-panels',
-    title: 'Ground Mounted Solar Panels',
-    cardTitle: 'Ground Mounted Solar Panels',
-    card: 'Our ground-mounted solar panels are ideal for large-scale solar farms. They provide high efficiency and durability in tough conditions for reliable performance.',
-    image: '/images/products/Ground-Mounted-Solar-Panels.jpg',
-    icon: '/images/products/Ground-Mounted-Solar-Panels-icon.svg',
-    gallery: [
-      '/images/products/Ground-Mounted-Solar-Panels-01.jpg',
-      '/images/products/Ground-Mounted-Solar-Panels-02.jpg',
-      '/images/products/Ground-Mounted-Solar-Panels-03.jpg',
-    ],
-    headline: 'Power your land, empower your future.',
-    intro:
-      'Ground Mounted Solar Systems are ideal for clients who have unused open land and want to generate large-scale solar energy – either for captive use or to sell back to the grid.',
-    usage: 'Farms, factories, institutional campuses, solar parks, large housing societies, and government lands.',
-    requirements: [
-      'Access to transmission or grid connectivity',
-      'Minimum 3.5 acres of land per MW (can vary)',
-      'Clearance from DISCOMs (we assist you end-to-end)',
-    ],
-    subsidy: (
-      <>
-        Large-scale ground-mounted private-use systems may not receive central subsidies, but{' '}
-        <strong>open access models, net metering, banking options</strong>, and <strong>state-specific incentives</strong>{' '}
-        apply. We offer full assistance with permissions and policies.
-      </>
-    ),
-    benefits: [
-      'Ideal for large energy demands',
-      'Better cooling & efficiency than rooftop systems',
-      'Optimal tilt and direction for maximum yield',
-      'Scalable capacity',
-      'Suitable for remote or high-power areas',
-    ],
-    process: [
-      'Feasibility study & land evaluation',
-      'Regulatory & land approvals',
-      'System design & grid tie-in planning',
-      'Construction & commissioning',
-      'Long-term support & performance tracking',
-    ],
-  },
-  {
     slug: 'residential-solar-rooftops',
-    title: 'Residential Solar Rooftops',
-    cardTitle: 'Residential Solar Rooftops',
+    title: 'Residential Roof-Top Solar',
+    cardTitle: 'Residential Roof-Top Solar',
     card: 'Cut energy bills and go green with our residential rooftop solar systems, designed for easy installation and seamless integration into any home.',
-    image: '/images/products/Residential-Solar-Rooftops.jpg',
+    image: '/images/products/residential-solar-01.jpg',
     icon: '/images/products/Residential-Solar-Rooftops-icon.svg',
     gallery: [
-      '/images/products/Residential-Solar-Rooftops-01.jpg',
-      '/images/products/Residential-Solar-Rooftops-02.jpg',
-      '/images/products/Residential-Solar-Rooftops-03.jpg',
+      '/images/products/residential-solar-01.jpg',
+      '/images/products/residential-solar-02.jpg',
+      '/images/products/residential-solar-03.jpg',
+    ],
+    videos: [
+      { src: '/videos/residential-solar-7.mp4', title: 'Residential rooftop system', portrait: true },
+      { src: '/videos/residential-solar-4.mp4', title: 'Residential rooftop system', portrait: true },
+      { src: '/videos/residential-solar-5.mp4', title: 'Our team installing a residential system', portrait: true },
+      { src: '/videos/residential-solar-6.mp4', title: 'Our team installing a residential system', portrait: true },
     ],
     headline: "Your home's power, now from the sun",
     intro:
@@ -157,15 +168,15 @@ export const products = [
 ]
 
 // Order used on the home page product cards
-export const homeProductOrder = ['ground-mounted-solar-panels', 'residential-solar-rooftops', 'industrial-or-commercial-solar-rooftops']
+export const homeProductOrder = ['residential-solar-rooftops', 'industrial-or-commercial-solar-rooftops', 'ground-mounted-solar-panels']
 
 export const projects = [
-  { capacity: '1000 KW', name: 'BHARAT FOODS CO-OP LTD', location: 'MITHI ROHAR, GANDHIDHAM - KUTCH', image: 'bharat-foods-co-op-ltd' },
-  { capacity: '1500 KW', name: 'CARBON EDGE INDUSTRIES LTD', location: 'PATRI, MUNDRA - KUTCH', image: 'carbon-edge-industries-ltd' },
+  { capacity: '75 MWp', name: 'KHAVDA RE PARK (ADANI)', location: 'KHAVDA - KUTCH', image: 'khavda-adani-re-park' },
+  { capacity: '5 MWp', name: 'NATURAL PETROCHEMICALS', location: 'CHANDRANI - KUTCH', image: 'natural-petrochemicals' },
+  { capacity: '1500 kWp', name: 'CARBON EDGE INDUSTRIES LTD', location: 'MUNDRA - KUTCH', image: 'carbon-edge-industries-ltd' },
+  { capacity: '1200 kWp', name: 'BHARAT FOODS CO-OP LTD', location: 'GANDHIDHAM - KUTCH', image: 'bharat-foods' },
   { capacity: '300 KW', name: 'FRIENDS GROUP', location: 'GANDHIDHAM, KUTCH', image: 'friends-group' },
   { capacity: '400 KW', name: 'SUN POLYFILMS', location: 'BHIMASAR, GANDHIDHAM - KUTCH', image: 'sun-polyfilms' },
-  { capacity: '75 MW', name: 'KHAVDA ADANI RE PARK', location: 'KHAVDA, KUTCH', image: 'khavda-adani-re-park' },
-  { capacity: '500 KW', name: 'NATURAL PETROCHEMICALS', location: 'BHIMASAR - KUTCH', image: 'natural-petrochemicals' },
   { capacity: '245 KW', name: 'KAMAL TIMBER', location: 'BHIMASAR - KUTCH', image: 'kamal-timber' },
   { capacity: '240 KW', name: 'U S CLOTHING', location: 'KASEZ - KUTCH', image: 'u-s-clothing' },
   { capacity: '225 KW', name: 'K D MOTORS GROUP', location: 'BHUJ - KUTCH', image: 'k-d-motors-group' },
@@ -195,21 +206,64 @@ export const steps = [
 
 export const stats = [
   { value: 70, suffix: '+', label: 'Trained Staff' },
-  { value: 4500, suffix: '+', label: 'Projects Completed' },
+  { value: 7000, suffix: '+', label: 'Projects Completed' },
   { value: 8, suffix: '+', label: 'Years of Experience', pad: 2 },
-  { value: 25000, suffix: 'KW', label: 'Power Generated' },
+  { value: 100, suffix: 'MWp', label: 'Power Generated' },
 ]
 
-// NOTE: these testimonials and team members were placeholder content on the old site.
-// Replace them with real ones (or delete the section in Home.jsx / About.jsx).
+// In testimonials, <strong> makes numbers bold and <mark> highlights key phrases.
 export const testimonials = [
-  { text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua  Ut enim ad minim veniam', name: 'Regan Traynor', role: 'Entrepreneur' },
-  { text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua  Ut enim ad minim veniam', name: 'Maisha Dunn', role: 'Entrepreneur' },
-  { text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua  Ut enim ad minim veniam', name: 'Reis Leonard', role: 'Businessman' },
+  {
+    text: (
+      <>
+        Sunpower delivered on every commitment made at the start of our <strong>75 MW</strong> project. Generation has
+        matched the figures promised, and their team managed <mark>all documentation and approvals</mark> for us.
+        Whenever we raise a service query, it is resolved within <strong>three days</strong>.
+      </>
+    ),
+    name: 'Khavda RE Park',
+    role: '75 MW',
+  },
+  {
+    text: (
+      <>
+        Sunpower commissioned our <strong>5 MW</strong> plant in just <strong>three months</strong>, on the timeline
+        they promised. They handled the <mark>GEDA and CEIG approvals</mark> in parallel, so construction never waited
+        on paperwork. The Generation has matched their projections from the first month.
+      </>
+    ),
+    name: 'Natural Petrochemicals',
+    role: '5 MW',
+  },
+  {
+    text: (
+      <>
+        <strong>Four years</strong> on, our structures look and perform as they did on day one:{' '}
+        <mark>no rust, no loosening, no realignment</mark>. Near the Mundra coast, salt air and strong winds test
+        everything, and Sunpower&apos;s engineering has held up completely.
+      </>
+    ),
+    name: 'Carbon Edge Industries',
+    role: '1500 kW',
+  },
+  {
+    text: (
+      <>
+        Our edible oil plant&rsquo;s roof runs extremely hot, and we doubted any solar system could perform on it.
+        Sunpower engineered the <strong>1,200 kW</strong> system for those conditions, and it has never dropped below{' '}
+        <strong>6 units per kW per day</strong>, which is over <strong>7,200 units daily</strong>. Mounted{' '}
+        <strong>40 feet</strong> above the ground and exposed to Kutch winds,{' '}
+        <mark>the structure has not moved an inch</mark>. They promised a generation figure, and they have delivered it.
+      </>
+    ),
+    name: 'Bharat Foods Co-op Ltd.',
+    role: '1200 kW',
+  },
 ]
 
+// NOTE: these team members were placeholder content on the old site. Replace them with real ones.
 export const team = [
-  { name: 'Addison Burn', role: 'Engineer', image: '/images/team/team-1.jpg' },
-  { name: 'Roxie Hodgson', role: 'CEO Syngenic', image: '/images/team/team-2.jpg' },
-  { name: 'Maxine Wynn', role: 'Engineer', image: '/images/team/team-3.jpg' },
+  { name: 'Vinesh Tejwani', role: 'Director', image: '/images/team/team-1.jpg' },
+  { name: 'Anant Kulkarni', role: 'Director', image: '/images/team/team-2.jpg' },
+  { name: 'Krish Tejwani', role: 'Engineer', image: '/images/team/team-3.jpg' },
 ]

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { FaArrowRight, FaCheck, FaQuoteRight } from 'react-icons/fa6'
 import { PiPhoneCall, PiMapTrifold } from 'react-icons/pi'
 import { TbCalendarEvent, TbUsersGroup, TbTools, TbBolt } from 'react-icons/tb'
-import { Tag, Competencies, Stats, ProjectCard } from '../components/Common.jsx'
+import { Tag, Competencies, Stats, ProjectCard, ProofStrip } from '../components/Common.jsx'
 import ContactForm from '../components/ContactForm.jsx'
 import usePageTitle from '../usePageTitle.js'
 import { company, products, homeProductOrder, highlights, steps, projects, testimonials } from '../data/site.jsx'
@@ -25,9 +25,9 @@ function Hero() {
       <div className="container hero__content">
         <Tag light>In Service Since {company.since}</Tag>
         <h1>Affordable Solar Solutions for Every Need</h1>
-        <p>
-          Experience hassle-free solar installation with expert engineering and government subsidies. Industrial |
-          Commercial | Residential – Trusted by 4000+ clients for high-quality solar installations.
+        <p>Experience hassle-free solar installation with expert engineering and government subsidies.</p>
+        <p className="hero__claim">
+          Industrial | Commercial | Residential – Trusted by 7,000+ clients for high-quality solar installations
         </p>
         <Link to="/contact" className="btn btn--lg">Get a Free Consultation</Link>
       </div>
@@ -63,7 +63,7 @@ function InfoStrip() {
           The Indian government provides up to 40% subsidies on rooftop solar panel installations, making renewable
           energy more affordable and helping reduce electricity bills while promoting a greener future.
         </p>
-        <Link to="/residential-solar-rooftops" className="btn btn--dark btn--sm">
+        <Link to="/residential-solar-rooftops" className="btn btn--light btn--sm">
           Enquire About Subsidy <FaArrowRight />
         </Link>
       </div>
@@ -82,9 +82,9 @@ function AboutIntro() {
         </div>
         <div>
           <Tag>About Us</Tag>
-          <h2 className="title">With Over 8 Years Of Experience And 4000+ Successful Installations</h2>
+          <h2 className="title">With Over 8 Years Of Experience And 7,000+ Successful Installations</h2>
           <p>
-            SunPower EPC Pvt. Ltd. is a leading Solar EPC company based in Gandhidham, Kutch, Gujarat. We provide
+            Sun Power EPC Pvt. Ltd. is a leading Solar EPC company based in Gandhidham, Kutch, Gujarat. We provide
             comprehensive solar solutions for residential, commercial, and industrial clients.
           </p>
           <blockquote className="quote">
@@ -144,7 +144,7 @@ function SwitchToSolar() {
     <section className="container switch">
       <div className="switch__image" style={{ backgroundImage: 'url(/images/backgrounds/Contact-us-01.jpg)' }}>
         <div className="switch__text">
-          <h3>Make The Switch To Solar Energy With SunPower EPC</h3>
+          <h3>Planning a solar plant at your facility?</h3>
           <p>
             Our expert team is here to guide you every step of the way, from consultation to installation, ensuring a
             seamless transition to solar power. Let’s build a sustainable future together!
@@ -196,7 +196,7 @@ function NotableProjects() {
             <h2 className="title">Notable Solar Installations</h2>
           </div>
           <div>
-            <p>From large-scale solar farms to industrial and residential installations, SunPower EPC has delivered over 4000 projects. Explore our impactful contributions to a greener, more sustainable future.</p>
+            <p>Industrial and utility-scale plants across Kutch, from 300 kWp rooftops to a 75 MWp ground-mount project.</p>
             <Link to="/projects" className="btn btn--sm">All Projects</Link>
           </div>
         </div>
@@ -213,9 +213,9 @@ function Testimonials() {
     <section className="testimonials" style={{ backgroundImage: 'url(/images/backgrounds/Testimonial-Background.jpg)' }}>
       <div className="container">
         <Tag light>Testimonials</Tag>
-        <h2 className="title">Hear From Our Satisfied Clients</h2>
+        <h2 className="title">WHAT OUR CLIENTS SAY</h2>
         <p className="testimonials__lead">
-          With 4000+ successful solar installations, our clients trust SunPower EPC for reliable, cost-effective energy
+          With 7,000+ successful solar installations, our clients trust Sunpower EPC for reliable, cost-effective energy
           solutions. Discover how we’ve helped businesses and homeowners embrace clean energy.
         </p>
         <div className="testimonials__grid">
@@ -238,6 +238,7 @@ export default function Home() {
     <>
       <Hero />
       <InfoStrip />
+      <ProofStrip />
       <AboutIntro />
       <Competencies />
       <ProductCards />

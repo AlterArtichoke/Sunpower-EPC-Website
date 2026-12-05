@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { FaPhone, FaChevronDown, FaBars, FaXmark } from 'react-icons/fa6'
 import { products, company } from '../data/site.jsx'
@@ -8,10 +8,16 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false)
   const { pathname } = useLocation()
   const productActive = products.some((p) => pathname === `/${p.slug}`)
+  const progressRef = useRef(null)
 
   useEffect(() => setOpen(false), [pathname])
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 60)
+      // Scroll progress line under the header
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      progressRef.current?.style.setProperty('--sp', max > 0 ? window.scrollY / max : 0)
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -20,15 +26,15 @@ export default function Header() {
   return (
     <header className={`header ${scrolled ? 'header--solid' : ''}`}>
       <div className="container header__inner">
-        <Link to="/" className="header__logo" aria-label="SunPower home">
-          <img src="/images/brand/logo.svg" alt="SunPower Rooftop Solar" />
+        <Link to="/" className="header__logo" aria-label="Sun Power home">
+          <img src="/images/brand/logo-white.png" alt="Sun Power Solar" />
         </Link>
 
         <nav className={`nav ${open ? 'nav--open' : ''}`} aria-label="Main">
           <NavLink to="/" end>Home</NavLink>
           <div className="nav__dropdown">
             <button type="button" className={`nav__dropbtn ${productActive ? 'active' : ''}`}>
-              Products <FaChevronDown aria-hidden />
+              Solutions <FaChevronDown aria-hidden />
             </button>
             <div className="nav__menu">
               {products.map((p) => (
@@ -45,7 +51,7 @@ export default function Header() {
         </nav>
 
         <Link to="/contact" className="btn btn--sm header__cta">
-          <FaPhone aria-hidden /> Contact Us
+          <FaPhone aria-hidden /> Discuss your project
         </Link>
         <button
           type="button"
@@ -57,6 +63,7 @@ export default function Header() {
           {open ? <FaXmark /> : <FaBars />}
         </button>
       </div>
+      <span className="header__progress" ref={progressRef} aria-hidden="true" />
     </header>
   )
 }

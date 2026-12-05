@@ -1,9 +1,9 @@
-/* Matches sunpowerenergy.in: navy #15344E, amber #F6A60E,
-   Titillium Web headings, Archivo body text. */
+/* Technology Partners: subtle, professional.
+   Navy #15344E, amber #F6A60E, Titillium Web headings, Archivo body. */
 
 .section {
   margin-top: 48px;
-  font-family: Archivo, system-ui, sans-serif;
+  font-family: var(--body, Archivo, system-ui, sans-serif);
 }
 
 .intro {
@@ -17,36 +17,104 @@
 .groups {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
 }
 
-/* Same treatment as the "Requirements To Install" card:
-   navy panel, amber left border, rounded corners. */
+/* ---------- Group card ---------- */
+
 .group {
-  background: #15344e;
-  border-left: 4px solid #f6a60e;
-  border-radius: 10px;
-  padding: 24px 28px;
+  position: relative;
+  background: #f9f9fc;
+  border: 1px solid #e6eaef;
+  border-radius: 12px;
+  padding: 24px 26px 26px;
+  overflow: hidden;
+
+  /* Gentle fade-up when the section scrolls into view. */
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.3s ease;
+  transition-delay: calc(var(--g) * 120ms);
+}
+
+/* Thin amber accent along the top that grows in on reveal. */
+.group::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, #f6a60e, rgba(246, 166, 14, 0));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s ease;
+  transition-delay: calc(var(--g) * 120ms + 250ms);
+}
+
+.visible .group {
+  opacity: 1;
+  transform: none;
+}
+
+.visible .group::before {
+  transform: scaleX(1);
+}
+
+.group:hover {
+  border-color: #d6dde5;
 }
 
 .groupHeader {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
   margin-bottom: 18px;
 }
 
-.groupTitle {
-  font-family: "Titillium Web", system-ui, sans-serif;
-  font-weight: 600;
-  font-size: 20px;
+.icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #15344e;
   color: #f6a60e;
-  margin: 0 0 4px;
+  font-size: 17px;
+}
+
+.groupTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--heading, "Titillium Web", system-ui, sans-serif);
+  font-weight: 700;
+  font-size: 19px;
+  color: #15344e;
+  margin: 0 0 3px;
+}
+
+.count {
+  font-family: var(--body, Archivo, system-ui, sans-serif);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: 999px;
+  color: #767d8e;
+  background: #fff;
+  border: 1px solid #e1e1e1;
 }
 
 .groupNote {
   font-size: 15px;
   line-height: 1.5;
-  color: #e3e9ef;
+  color: #767d8e;
   margin: 0;
 }
+
+/* ---------- Brand tiles ---------- */
 
 .tiles {
   list-style: none;
@@ -58,46 +126,79 @@
 }
 
 .tile {
-  background: #ffffff;
-  border-radius: 8px;
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e6eaef;
+  border-radius: 10px;
   height: 76px;
-  padding: 12px 18px;
+  padding: 10px 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .tile:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  border-color: rgba(246, 166, 14, 0.55);
+  box-shadow: 0 8px 22px rgba(21, 52, 78, 0.08);
+}
+
+/* Soft amber light that follows the cursor. */
+.spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    120px circle at var(--mx) var(--my),
+    rgba(246, 166, 14, 0.1),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.tile:hover .spotlight {
+  opacity: 1;
 }
 
 /* Logos sit in greyscale and turn to full colour on hover. */
+/* Each logo fills as much of its tile as it can without distortion. */
 .logo {
-  max-width: 100%;
-  max-height: 44px;
+  position: relative;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   filter: grayscale(100%);
-  opacity: 0.75;
-  transition: filter 0.25s ease, opacity 0.25s ease;
+  opacity: 0.65;
+  transition: filter 0.3s ease, opacity 0.3s ease;
 }
+
 
 .tile:hover .logo {
   filter: grayscale(0%);
   opacity: 1;
 }
 
-/* Fallback when a logo file is not yet available. */
+/* Fallback when a logo file is not available. */
 .wordmark {
-  align-items: center;
-  justify-content: center;
+  position: relative;
   text-align: center;
-  font-family: "Titillium Web", system-ui, sans-serif;
+  font-family: var(--heading, "Titillium Web", system-ui, sans-serif);
   font-weight: 600;
   font-size: 16px;
+  color: #767d8e;
+  transition: color 0.3s ease;
+}
+
+.tile:hover .wordmark {
   color: #15344e;
 }
+
+/* ---------- Small screens ---------- */
 
 @media (max-width: 600px) {
   .group {
@@ -113,10 +214,22 @@
   }
 }
 
+/* ---------- Reduced motion: show everything, no movement ---------- */
+
 @media (prefers-reduced-motion: reduce) {
-  .tile,
-  .logo {
+  .group,
+  .group::before,
+  .tile {
     transition: none;
+  }
+
+  .group {
+    opacity: 1;
+    transform: none;
+  }
+
+  .group::before {
+    transform: scaleX(1);
   }
 
   .tile:hover {

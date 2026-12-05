@@ -6,7 +6,7 @@ import usePageTitle from '../usePageTitle.js'
 import { company, highlights, team } from '../data/site.jsx'
 
 const why = [
-  'Proven track record with 4000+ installations.',
+  'Proven track record with 7,000+ installations.',
   'Expert team with in-house engineering capabilities.',
   'Strong presence across Kutch District.',
   'Seamless project execution from design to commissioning.',
@@ -15,8 +15,7 @@ const why = [
 const pillars = [
   { icon: '/images/icons/mission.png', title: 'Our Mission', text: 'We aim to drive the adoption of clean energy by providing high-quality, affordable, and reliable solar solutions.' },
   { icon: '/images/icons/vision.png', title: 'Our Vision', text: 'Our vision is to make solar energy accessible to all, reducing carbon footprints and energy costs for businesses and homeowners alike.' },
-  // NOTE: "Our Values" was placeholder text on the old site — replace with your real values.
-  { icon: '/images/icons/values.png', title: 'Our Values', text: 'Siverra lectus mauris ultrices eros in. Eget egestas purus viverra accumsan in nisl nulla nisi scelerisque euvestibulum sed risus ultricies.' },
+  { icon: '/images/icons/values.png', title: 'Our Values', text: 'We are transparent about costs, timelines and expected output, and we stay accountable for every project long after commissioning.' },
 ]
 
 function youtubeEmbed(url) {
@@ -37,7 +36,7 @@ export default function About() {
           <img className="rounded cover" src="/images/about/About-us-04.jpg" alt="SunPower team installing rooftop solar panels" />
           <div>
             <Tag>About Us</Tag>
-            <h2 className="title">With Over 8 Years Of Experience And 4000+ Successful Installations</h2>
+            <h2 className="title">With Over 8 Years Of Experience And 7,000+ Successful Installations</h2>
             <p>
               SunPower EPC Pvt. Ltd. has been at the forefront of solar energy solutions for over 8 years. Our commitment
               to innovation and sustainability has enabled us to serve thousands of clients across industrial,
@@ -90,7 +89,7 @@ export default function About() {
       <section className="section">
         <div className="container center">
           <Tag>Our Team</Tag>
-          <h2 className="title">Connect With Our Expert Solar Team</h2>
+          <h2 className="title">Leadership</h2>
           <p className="lead">Our dedicated in-house professionals bring 8+ years of experience and technical expertise to every project.</p>
           <div className="team">
             {team.map((m) => (
