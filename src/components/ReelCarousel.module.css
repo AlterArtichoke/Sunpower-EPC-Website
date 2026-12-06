@@ -64,6 +64,23 @@
   width: 100%;
   height: 100%;
   border: 0;
+  pointer-events: none; /* YouTube's hover menus stay hidden; the carousel handles tap-to-pause */
+}
+
+/* Still frame over a YouTube video until it starts */
+.thumb {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.5s ease;
+}
+
+.thumbHidden {
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* Clear layer over side cards so clicking them selects them */
@@ -83,6 +100,7 @@
 /* Big play badge when the centre video is paused */
 .playBadge {
   position: absolute;
+  z-index: 3;
   top: 50%;
   left: 50%;
   display: grid;
@@ -101,6 +119,7 @@
 
 .sound {
   position: absolute;
+  z-index: 3;
   right: 12px;
   bottom: 12px;
   display: grid;

@@ -16,9 +16,13 @@ import styles from './ReelCarousel.module.css'
  */
 
 const YT_ORIGIN = 'https://www.youtube-nocookie.com'
+// Everything YouTube lets us switch off: controls, keyboard, annotations, related videos, full screen.
 const ytSrc = (id) =>
-  `${YT_ORIGIN}/embed/${id}?enablejsapi=1&mute=1&playsinline=1&controls=1&rel=0&modestbranding=1` +
-  `&origin=${encodeURIComponent(window.location.origin)}`
+  `${YT_ORIGIN}/embed/${id}?enablejsapi=1&mute=1&playsinline=1&controls=0&disablekb=1&fs=0` +
+  `&iv_load_policy=3&rel=0&modestbranding=1&cc_load_policy=0&origin=${encodeURIComponent(window.location.origin)}`
+// Still frame shown until the video actually starts (vertical thumbnail for Shorts, falls back to the standard one)
+const ytThumb = (id) => `https://i.ytimg.com/vi/${id}/oardefault.jpg`
+const ytThumbFallback = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
 
 export default function ReelCarousel({ videos, captions = false }) {
   const n = videos.length
@@ -26,6 +30,7 @@ export default function ReelCarousel({ videos, captions = false }) {
   const [inView, setInView] = useState(false)
   const [muted, setMuted] = useState(true)
   const [playing, setPlaying] = useState(false)
+  const [started, setStarted] = useState(-1) // index of the YouTube video that has begun playing
   const wrapRef = useRef(null)
   const mediaRefs = useRef([]) // <video> or <iframe> per item
   const dotRefs = useRef([])
@@ -74,7 +79,10 @@ export default function ReelCarousel({ videos, captions = false }) {
   }, [])
 
   // New centre video starts as "not playing" until it actually starts.
-  useEffect(() => setPlaying(false), [active])
+  useEffect(() => {
+    setPlaying(false)
+    setStarted(-1)
+  }, [active])
 
   // Play the centre video while on screen; pause and rewind the others.
   useEffect(() => {
@@ -107,7 +115,10 @@ export default function ReelCarousel({ videos, captions = false }) {
       }
       const info = data?.info
       if (!info || i !== live.current.active) return
-      if (info.playerState === 1) setPlaying(true)
+      if (info.playerState === 1) {
+        setPlaying(true)
+        setStarted(i)
+      }
       if (info.playerState === 2) setPlaying(false)
       if (info.playerState === 0) go(i + 1) // ended: next video
       if (info.currentTime != null && info.duration) setProgress(i, info.currentTime / info.duration)
@@ -182,6 +193,7 @@ export default function ReelCarousel({ videos, captions = false }) {
                   allowFullScreen
                   loading="lazy"
                   onLoad={() => onYouTubeLoad(i)}
+                  tabIndex={-1}
                 />
               ) : (
                 <video
@@ -202,14 +214,26 @@ export default function ReelCarousel({ videos, captions = false }) {
                 />
               )}
 
+              {/* YouTube: still frame until the video has actually started, hiding YouTube's loading screen */}
+              {v.youtube && (
+                <img
+                  className={`${styles.thumb} ${started === i ? styles.thumbHidden : ''}`}
+                  src={ytThumb(v.youtube)}
+                  onError={(e) => {
+                    if (!e.currentTarget.src.includes('hqdefault')) e.currentTarget.src = ytThumbFallback(v.youtube)
+                  }}
+                  alt=""
+                  aria-hidden="true"
+                />
+              )}
+
               {/* Side cards: a clear layer catches the click (an embedded player would swallow it) */}
               {!isActive && <span className={styles.shield} aria-hidden="true" />}
 
-              {isActive && !playing && !v.youtube && (
+              {isActive && !playing && (
                 <span className={styles.playBadge} aria-hidden="true"><FaPlay /></span>
               )}
-              {/* YouTube has its own sound control, so ours is only for video files */}
-              {isActive && !v.youtube && (
+              {isActive && (
                 <button
                   type="button"
                   className={styles.sound}
