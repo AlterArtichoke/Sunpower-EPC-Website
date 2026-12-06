@@ -56,10 +56,11 @@ const parts = [
 ]
 
 // Shown in the reel carousel. `landscape: true` = shown tall at the side, opens out wide in the centre.
+// Use `src` for a video file in /public/videos, or `youtube` with the video ID (also works for Shorts).
 const videos = [
   { src: '/videos/hsat-timelapse.mp4', title: 'Timelapse: tracker tables following the sun', landscape: true },
   { src: '/videos/hsat-linear-actuator.mp4', title: 'Linear actuator in motion' },
-  { src: '/videos/hsat-dampers.mp4', title: 'Dampers at work' },
+  { youtube: 'rOQx9GSXW60', title: 'Dampers at work' }, // YouTube Short
 ]
 
 export default function HsatSection() {
