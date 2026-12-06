@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { FaChevronLeft, FaChevronRight, FaPlay, FaVolumeHigh, FaVolumeXmark } from 'react-icons/fa6'
+import YouTubePlayer from './YouTubePlayer.jsx'
 import styles from './ReelCarousel.module.css'
 
 /*
@@ -15,14 +16,6 @@ import styles from './ReelCarousel.module.css'
  * Visitors with "reduce motion" turned on get no autoplay; they can tap to play.
  */
 
-const YT_ORIGIN = 'https://www.youtube-nocookie.com'
-// Everything YouTube lets us switch off: controls, keyboard, annotations, related videos, full screen.
-const ytSrc = (id) =>
-  `${YT_ORIGIN}/embed/${id}?enablejsapi=1&mute=1&playsinline=1&controls=0&disablekb=1&fs=0` +
-  `&iv_load_policy=3&rel=0&modestbranding=1&cc_load_policy=0&origin=${encodeURIComponent(window.location.origin)}`
-// Still frame shown until the video actually starts (vertical thumbnail for Shorts, falls back to the standard one)
-const ytThumb = (id) => `https://i.ytimg.com/vi/${id}/oardefault.jpg`
-const ytThumbFallback = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
 
 export default function ReelCarousel({ videos, captions = false }) {
   const n = videos.length
@@ -30,40 +23,39 @@ export default function ReelCarousel({ videos, captions = false }) {
   const [inView, setInView] = useState(false)
   const [muted, setMuted] = useState(true)
   const [playing, setPlaying] = useState(false)
-  const [started, setStarted] = useState(-1) // index of the YouTube video that has begun playing
   const wrapRef = useRef(null)
-  const mediaRefs = useRef([]) // <video> or <iframe> per item
+  const mediaRefs = useRef([]) // <video> element or YouTube player handle per item
   const dotRefs = useRef([])
   const touchX = useRef(null)
-  const live = useRef({ active: 0, inView: false, muted: true }) // latest values for event handlers
 
   const go = (i) => setActive(((i % n) + n) % n)
   const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-  // ---- One small "player" interface for both video files and YouTube ----
-  const yt = (i, func, args = []) =>
-    mediaRefs.current[i]?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), YT_ORIGIN)
 
+  // ---- One small "player" interface for both video files and YouTube ----
   const player = {
     play(i) {
-      if (videos[i].youtube) yt(i, 'playVideo')
-      else mediaRefs.current[i]?.play().catch(() => {})
+      const m = mediaRefs.current[i]
+      if (videos[i].youtube) m?.play()
+      else m?.play().catch(() => {})
     },
     pause(i) {
-      if (videos[i].youtube) yt(i, 'pauseVideo')
-      else mediaRefs.current[i]?.pause()
+      mediaRefs.current[i]?.pause()
     },
     rewind(i) {
-      if (videos[i].youtube) yt(i, 'seekTo', [0, true])
-      else if (mediaRefs.current[i]?.currentTime) mediaRefs.current[i].currentTime = 0
+      const m = mediaRefs.current[i]
+      if (videos[i].youtube) m?.rewind()
+      else if (m?.currentTime) m.currentTime = 0
     },
-    mute(i, m) {
-      if (videos[i].youtube) yt(i, m ? 'mute' : 'unMute')
-      else if (mediaRefs.current[i]) mediaRefs.current[i].muted = m
+    mute(i, muteIt) {
+      const m = mediaRefs.current[i]
+      if (videos[i].youtube) m?.setMuted(muteIt)
+      else if (m) m.muted = muteIt
     },
     isPaused(i) {
-      if (videos[i].youtube) return !playing
-      return mediaRefs.current[i]?.paused ?? true
+      const m = mediaRefs.current[i]
+      if (videos[i].youtube) return m?.isPaused() ?? true
+      return m?.paused ?? true
     },
   }
 
@@ -79,14 +71,10 @@ export default function ReelCarousel({ videos, captions = false }) {
   }, [])
 
   // New centre video starts as "not playing" until it actually starts.
-  useEffect(() => {
-    setPlaying(false)
-    setStarted(-1)
-  }, [active])
+  useEffect(() => setPlaying(false), [active])
 
   // Play the centre video while on screen; pause and rewind the others.
   useEffect(() => {
-    live.current = { active, inView, muted }
     videos.forEach((v, i) => {
       if (i === active) {
         player.mute(i, muted)
@@ -101,43 +89,6 @@ export default function ReelCarousel({ videos, captions = false }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active, inView, muted])
 
-  // Messages from YouTube players: playing/paused/ended and progress.
-  useEffect(() => {
-    const onMessage = (e) => {
-      if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return
-      const i = mediaRefs.current.findIndex((el) => el?.contentWindow === e.source)
-      if (i < 0) return
-      let data
-      try {
-        data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data
-      } catch {
-        return
-      }
-      const info = data?.info
-      if (!info || i !== live.current.active) return
-      if (info.playerState === 1) {
-        setPlaying(true)
-        setStarted(i)
-      }
-      if (info.playerState === 2) setPlaying(false)
-      if (info.playerState === 0) go(i + 1) // ended: next video
-      if (info.currentTime != null && info.duration) setProgress(i, info.currentTime / info.duration)
-    }
-    window.addEventListener('message', onMessage)
-    return () => window.removeEventListener('message', onMessage)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [n])
-
-  // When a YouTube player has loaded: subscribe to its events, and start it if it's due to play.
-  const onYouTubeLoad = (i) => {
-    const frame = mediaRefs.current[i]
-    frame?.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: i, channel: 'widget' }), YT_ORIGIN)
-    const { active: a, inView: seen, muted: m } = live.current
-    if (i === a) {
-      player.mute(i, m)
-      if (seen && !reduceMotion()) player.play(i)
-    }
-  }
 
   const togglePlay = () => {
     if (player.isPaused(active)) player.play(active)
@@ -184,16 +135,15 @@ export default function ReelCarousel({ videos, captions = false }) {
               aria-hidden={!isActive}
             >
               {v.youtube ? (
-                <iframe
+                <YouTubePlayer
                   ref={(el) => (mediaRefs.current[i] = el)}
-                  className={styles.frame}
-                  src={ytSrc(v.youtube)}
+                  id={v.youtube}
                   title={v.title}
-                  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                  allowFullScreen
-                  loading="lazy"
-                  onLoad={() => onYouTubeLoad(i)}
-                  tabIndex={-1}
+                  vertical={!v.landscape}
+                  className={styles.yt}
+                  onPlayingChange={(p) => i === active && setPlaying(p)}
+                  onEnded={() => i === active && go(i + 1)}
+                  onProgress={(p) => setProgress(i, p)}
                 />
               ) : (
                 <video
@@ -211,19 +161,6 @@ export default function ReelCarousel({ videos, captions = false }) {
                     const t = e.currentTarget
                     if (t.duration) setProgress(i, t.currentTime / t.duration)
                   }}
-                />
-              )}
-
-              {/* YouTube: still frame until the video has actually started, hiding YouTube's loading screen */}
-              {v.youtube && (
-                <img
-                  className={`${styles.thumb} ${started === i ? styles.thumbHidden : ''}`}
-                  src={ytThumb(v.youtube)}
-                  onError={(e) => {
-                    if (!e.currentTarget.src.includes('hqdefault')) e.currentTarget.src = ytThumbFallback(v.youtube)
-                  }}
-                  alt=""
-                  aria-hidden="true"
                 />
               )}
 

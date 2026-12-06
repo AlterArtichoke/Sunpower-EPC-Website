@@ -20,7 +20,13 @@ export default function Product({ product: p }) {
         <div className="container product">
           <article className="product__main">
             {p.heroVideo ? (
-              <InViewVideo className="rounded product__hero" src={p.heroVideo} poster={main} label={p.title} />
+              <InViewVideo
+                className="rounded product__hero"
+                src={p.heroVideo.src}
+                youtube={p.heroVideo.youtube}
+                poster={main}
+                label={p.title}
+              />
             ) : (
               <img className="rounded product__hero" src={main} alt={p.title} />
             )}
@@ -51,9 +57,11 @@ export default function Product({ product: p }) {
                 <div className="product__videos">
                   {p.videos.map((v) => (
                     <InViewVideo
-                      key={v.src}
+                      key={v.src || v.youtube}
                       className={`rounded ${v.portrait ? 'is-portrait' : 'is-landscape'}`}
                       src={v.src}
+                      youtube={v.youtube}
+                      vertical={v.portrait}
                       label={v.title}
                       controls
                     />
@@ -91,7 +99,14 @@ export default function Product({ product: p }) {
               {company.phones.map((ph) => <a key={ph.tel} href={`tel:${ph.tel}`}>{ph.label}</a>)}
             </div>
             {p.sideVideo && (
-              <InViewVideo className="rounded side-video" src={p.sideVideo.src} label={p.sideVideo.title} controls />
+              <InViewVideo
+                className="rounded side-video"
+                src={p.sideVideo.src}
+                youtube={p.sideVideo.youtube}
+                vertical
+                label={p.sideVideo.title}
+                controls
+              />
             )}
           </aside>
         </div>

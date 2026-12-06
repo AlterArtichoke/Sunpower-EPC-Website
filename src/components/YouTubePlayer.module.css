@@ -1,0 +1,36 @@
+/* Minimal YouTube player: fills its box like a photo (cover), still frame until it starts. */
+
+.wrap {
+  --ar: 1.7778; /* video width ÷ height; set inline (16/9 or 9/16) */
+  position: relative;
+  overflow: hidden;
+  container-type: size;
+  background: #15344e;
+}
+
+/* The player is sized to cover the box completely, centred; any overflow is cropped */
+.frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 100cqh * var(--ar));
+  height: max(100cqh, 100cqw / var(--ar));
+  transform: translate(-50%, -50%);
+  border: 0;
+  pointer-events: none; /* YouTube's hover menus stay hidden; the site's own controls are used */
+}
+
+.thumb {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.5s ease;
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+}

@@ -35,9 +35,9 @@ export const products = [
       '/images/products/Ground-Mounted-Solar-Panels-02.jpg',
       '/images/products/Ground-Mounted-Solar-Panels-03.jpg',
     ],
-    heroVideo: '/videos/ground-hsat-5mw.mp4',
+    heroVideo: { youtube: '5SmHFzS5Iec' }, // 5 MW drone shot (YouTube)
     showHsat: true, // in-house HSAT tracker section (components/HsatSection.jsx)
-    videos: [{ src: '/videos/ground-hsat-5mw-2.mp4', title: '5 MW ground-mounted tracker plant' }],
+    videos: [{ youtube: '-AHW2MKw5vA', title: '5 MW ground-mounted tracker plant' }],
     headline: 'Power your land, empower your future.',
     intro:
       'Ground Mounted Solar Systems are ideal for clients who have unused open land and want to generate large-scale solar energy – either for captive use or to sell back to the grid.',
@@ -81,9 +81,9 @@ export const products = [
       '/images/products/Industrial-or-Commercial-Solar-Rooftops-02.jpg',
       '/images/products/Industrial-or-Commercial-Solar-Rooftops-03.jpg',
     ],
-    heroVideo: '/videos/industrial-solar.mp4',
+    heroVideo: { youtube: 'hv4zihzP83Y' }, // Industrial rooftop at sunset (YouTube)
     // Vertical video shown in the sidebar, under "Contact Us"
-    sideVideo: { src: '/videos/commercial-solar-2.mp4', title: 'Commercial rooftop installation' },
+    sideVideo: { youtube: '9hskE4zlZ9I', title: 'Commercial rooftop installation' },
     headline: 'Let your business grow under the power of the sun',
     intro:
       'Our Industrial and Commercial Rooftop solutions are engineered to handle large-scale energy demands for factories, offices, warehouses, malls, educational institutions, and more.',
@@ -129,10 +129,10 @@ export const products = [
       '/images/products/residential-solar-03.jpg',
     ],
     videos: [
-      { src: '/videos/residential-solar-7.mp4', title: 'Residential rooftop system', portrait: true },
-      { src: '/videos/residential-solar-4.mp4', title: 'Residential rooftop system', portrait: true },
-      { src: '/videos/residential-solar-5.mp4', title: 'Our team installing a residential system', portrait: true },
-      { src: '/videos/residential-solar-6.mp4', title: 'Our team installing a residential system', portrait: true },
+      { youtube: 'YwUMivgiPJM', title: 'Residential rooftop system', portrait: true },
+      { youtube: 'mAIFLSIEVl0', title: 'Residential rooftop system', portrait: true },
+      { youtube: 'm7l19WcHruc', title: 'Our team installing a residential system', portrait: true },
+      { youtube: 'Tjeco6j2ZDI', title: 'Our team installing a residential system', portrait: true },
     ],
     headline: "Your home's power, now from the sun",
     intro:
