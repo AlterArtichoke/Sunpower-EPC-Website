@@ -33,16 +33,16 @@ export default function About() {
 
       <section className="section">
         <div className="container split">
-          <img className="rounded cover" src="/images/about/About-us-04.jpg" alt="SunPower team installing rooftop solar panels" />
+          <img className="rounded cover" src="/images/about/About-us-04.jpg" alt="Sun Power team installing rooftop solar panels" />
           <div>
             <Tag>About Us</Tag>
             <h2 className="title">With Over 8 Years Of Experience And 7,000+ Successful Installations</h2>
             <p>
-              SunPower EPC Pvt. Ltd. has been at the forefront of solar energy solutions for over 8 years. Our commitment
+              Sun Power EPC Pvt. Ltd. has been at the forefront of solar energy solutions for over 8 years. Our commitment
               to innovation and sustainability has enabled us to serve thousands of clients across industrial,
               commercial, and residential sectors.
             </p>
-            <h3 className="accent-title">Why SunPower?</h3>
+            <h3 className="accent-title">Why Sun Power?</h3>
             <ul className="checks checks--circle">
               {why.map((w) => <li key={w}><FaRegCircleCheck />{w}</li>)}
             </ul>
@@ -78,7 +78,7 @@ export default function About() {
         <div className="container center">
           <h2>Get A Free Consultation For Your Solar Project</h2>
           <p>
-            Thinking about going solar? Our experienced team at SunPower EPC is here to provide expert advice and
+            Thinking about going solar? Our experienced team at Sun Power EPC is here to provide expert advice and
             tailor-made solutions for your residential, commercial, or industrial project. Let’s explore how solar
             energy can benefit you — schedule your free consultation today!
           </p>
@@ -106,7 +106,7 @@ export default function About() {
         <div className="modal" role="dialog" aria-modal="true" onClick={() => setVideo(false)}>
           <button type="button" className="modal__close" aria-label="Close video"><FaXmark /></button>
           <div className="modal__frame" onClick={(e) => e.stopPropagation()}>
-            <iframe src={youtubeEmbed(company.aboutVideo)} title="About SunPower" allow="autoplay; encrypted-media; fullscreen" allowFullScreen />
+            <iframe src={youtubeEmbed(company.aboutVideo)} title="About Sun Power" allow="autoplay; encrypted-media; fullscreen" allowFullScreen />
           </div>
         </div>
       )}

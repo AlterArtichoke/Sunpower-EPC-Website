@@ -58,7 +58,7 @@ export function Competencies() {
   )
 }
 
-function CountUp({ value, pad = 0 }) {
+export function CountUp({ value, pad = 0 }) {
   const ref = useRef(null)
   const [n, setN] = useState(0)
   useEffect(() => {

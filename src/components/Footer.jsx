@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom'
-import { FaLocationDot, FaEnvelope, FaPhone, FaInstagram, FaFacebookF, FaLinkedinIn, FaChevronRight } from 'react-icons/fa6'
+import { FaLocationDot, FaEnvelope, FaPhone, FaInstagram, FaFacebookF, FaLinkedinIn, FaChevronRight, FaArrowUp } from 'react-icons/fa6'
 import { company, products } from '../data/site.jsx'
 
 export default function Footer() {
+  const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
+
   return (
     <footer className="footer">
       <div className="container footer__grid">
@@ -42,7 +44,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h4 className="footer__title">Products</h4>
+          <h4 className="footer__title">Solutions</h4>
           <ul className="footer__links">
             {products.map((p) => (
               <li key={p.slug}><FaChevronRight /><Link to={`/${p.slug}`}>{p.title}</Link></li>
@@ -50,8 +52,16 @@ export default function Footer() {
           </ul>
         </div>
       </div>
-      <div className="container footer__bottom">
-        Copyright © {new Date().getFullYear()} <span>Solar &amp; Renewable Energy</span>. All Rights Reserved.
+
+      <div className="footer__wordmark" aria-hidden="true">SUN POWER</div>
+
+      <div className="footer__bottom">
+        <div className="container footer__bottom-inner">
+          <span>© {new Date().getFullYear()} {company.name} All rights reserved.</span>
+          <button type="button" className="footer__top" onClick={toTop}>
+            Back to top <FaArrowUp aria-hidden />
+          </button>
+        </div>
       </div>
     </footer>
   )

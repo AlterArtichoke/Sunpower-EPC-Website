@@ -4,6 +4,7 @@ import { PageBanner } from '../components/Common.jsx'
 import TechnologyPartners from '../components/TechnologyPartners.jsx'
 import InViewVideo from '../components/InViewVideo.jsx'
 import ReelCarousel from '../components/ReelCarousel.jsx'
+import HsatSection from '../components/HsatSection.jsx'
 import usePageTitle from '../usePageTitle.js'
 import { company, products } from '../data/site.jsx'
 
@@ -69,6 +70,8 @@ export default function Product({ product: p }) {
 
             <h2 className="accent-title">Installation Process:</h2>
             <ol className="process">{p.process.map((s) => <li key={s}>{s}</li>)}</ol>
+
+            {p.showHsat && <HsatSection />}
 
             <TechnologyPartners slug={p.slug} />
           </article>

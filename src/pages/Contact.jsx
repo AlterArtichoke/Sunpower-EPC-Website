@@ -44,7 +44,7 @@ export default function Contact() {
         </div>
       </section>
       <div className="map">
-        <iframe src={company.mapEmbed} title="SunPower EPC office location" loading="lazy" />
+        <iframe src={company.mapEmbed} title="Sun Power EPC office location" loading="lazy" />
       </div>
     </>
   )

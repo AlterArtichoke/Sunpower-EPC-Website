@@ -37,6 +37,7 @@ const TARGETS = [
   '.contact-list li',
   '.form-card',
   '.competencies__image',
+  '[data-reveal]',
 ].join(',')
 
 export default function useScrollReveal() {

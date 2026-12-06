@@ -1,6 +1,6 @@
-# SunPower EPC — Website
+# Sun Power EPC — Website
 
-React (Vite) website for SunPower EPC Pvt. Ltd., Gandhidham, Kutch.
+React (Vite) website for Sun Power EPC Pvt. Ltd., Gandhidham, Kutch.
 
 ## Run locally
 ```bash

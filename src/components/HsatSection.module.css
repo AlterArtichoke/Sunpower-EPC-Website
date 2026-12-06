@@ -1,0 +1,162 @@
+/* In-house HSAT section. Follows the site's own patterns:
+   navy panel with amber left border (like "Requirements To Install"),
+   amber icon squares, simple dividers. Navy #15344E, amber #F6A60E. */
+
+.hsat {
+  margin-top: 40px;
+}
+
+.panel {
+  border-left: 6px solid #f6a60e;
+  border-radius: 8px;
+  padding: 30px 40px;
+  color: #e3e9ef;
+  background: var(--grid), var(--navy, #15344e);
+}
+
+.heading {
+  color: #fff;
+  font-size: clamp(22px, 2.3vw, 28px);
+  margin: 0 0 10px;
+}
+
+.intro {
+  max-width: 64ch;
+  margin: 0 0 24px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #cfd8e1;
+}
+
+/* Figures: plain numbers separated by thin lines */
+.figures {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 20px;
+}
+
+.figure {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  padding: 0 16px;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.figure:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.figure dd {
+  margin: 0;
+  font-family: var(--heading, "Titillium Web", sans-serif);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.figure dd em {
+  font-style: normal;
+  color: #f6a60e;
+  font-size: 0.7em;
+  margin-left: 3px;
+}
+
+.figure dt {
+  font-size: 14px;
+  color: #b8c6d3;
+}
+
+/* Components list */
+.parts {
+  list-style: none;
+  margin: 6px 0 10px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 30px;
+}
+
+.part {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line, #e1e1e1);
+}
+
+.icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  background: var(--orange, #f6a60e);
+  color: #fff;
+  font-size: 20px;
+}
+
+.part h4 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  font-size: 17px;
+  color: var(--navy, #15344e);
+}
+
+.part p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text, #767d8e);
+}
+
+.badge {
+  font-family: var(--body, Archivo, sans-serif);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  color: #c97f00;
+  border: 1px solid rgba(246, 166, 14, 0.6);
+}
+
+.closing {
+  margin: 10px 0 0;
+  color: var(--ink, #2b2f38);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.closing strong {
+  color: var(--navy, #15344e);
+}
+
+@media (max-width: 760px) {
+  .panel {
+    padding: 26px 22px;
+  }
+
+  .figures {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 16px;
+  }
+
+  .figure:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .parts {
+    grid-template-columns: 1fr;
+  }
+}

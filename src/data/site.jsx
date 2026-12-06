@@ -1,14 +1,14 @@
 // All site content lives here — edit text, phone numbers, projects etc. in this one file.
 
 export const company = {
-  name: 'SunPower EPC Pvt. Ltd.',
-  short: 'SunPower EPC',
+  name: 'Sun Power EPC Pvt. Ltd.',
+  short: 'Sun Power EPC',
   since: 2017,
   address: 'Plot no.1, 6B, Airport road, Adipur - Gandhidham - kutch',
-  email: 'sales@sunpowerenergy.in',
+  email: 'sunpowerskutch@gmail.com',
   phones: [
-    { label: '+91 9099 277 377', tel: '+919099277377' },
-    { label: '+91 99 7864 7864', tel: '+919978647864' },
+    { label: '+91 90992 77377', tel: '+919099277377' },
+    { label: '+91 99786 47864', tel: '+919978647864' },
   ],
   mapLink:
     'https://maps.google.com/maps?q=SUNPOWER%20EPC%20PVT%20LTD%201%2C%20Ward%2C%206B%2C%20Plot%20No%2C%20Ward%206%2C%20Adipur%2C%20Gandhidham%2C%20Gujarat%20370205',
@@ -36,6 +36,7 @@ export const products = [
       '/images/products/Ground-Mounted-Solar-Panels-03.jpg',
     ],
     heroVideo: '/videos/ground-hsat-5mw.mp4',
+    showHsat: true, // in-house HSAT tracker section (components/HsatSection.jsx)
     videos: [{ src: '/videos/ground-hsat-5mw-2.mp4', title: '5 MW ground-mounted tracker plant' }],
     headline: 'Power your land, empower your future.',
     intro:

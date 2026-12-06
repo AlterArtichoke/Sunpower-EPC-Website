@@ -8,9 +8,12 @@ import styles from './ReelCarousel.module.css'
  * - Plays (muted) only while the carousel is on screen; when a video ends, the next one slides in.
  * - Arrows, swipe, dots (which fill up as the current video plays) or clicking a side video to move.
  * - Tap the centre video to pause/play; the speaker button turns sound on.
+ * - A video marked `landscape: true` shows as a tall card at the side and opens out to
+ *   full landscape when it reaches the centre.
+ * - `captions` shows the centre video's title underneath.
  * Visitors with "reduce motion" turned on get no autoplay; they can tap to play.
  */
-export default function ReelCarousel({ videos }) {
+export default function ReelCarousel({ videos, captions = false }) {
   const n = videos.length
   const [active, setActive] = useState(0)
   const [inView, setInView] = useState(false)
@@ -69,7 +72,11 @@ export default function ReelCarousel({ videos }) {
 
   return (
     <div className={styles.reel} ref={wrapRef} aria-roledescription="carousel" aria-label="Project videos">
-      <div className={styles.stage} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+      <div
+        className={`${styles.stage} ${videos[active]?.landscape && inView ? styles.wideActive : ''}`}
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+      >
         {videos.map((v, i) => {
           // Position relative to the active video, wrapping around (…, -1, 0, +1, …)
           let d = i - active
@@ -77,13 +84,15 @@ export default function ReelCarousel({ videos }) {
           if (d < -n / 2) d += n
           const isActive = d === 0
           const far = Math.abs(d) > 1
+          // Landscape videos open out only once the carousel is on screen
+          const wide = isActive && v.landscape && inView
 
           return (
             <div
               key={v.src}
-              className={`${styles.card} ${isActive ? styles.active : ''}`}
+              className={`${styles.card} ${isActive ? styles.active : ''} ${wide ? styles.wide : ''}`}
               style={{
-                transform: `translateX(${d * 68}%) scale(${isActive ? 1 : 0.78})`,
+                transform: `translateX(calc(${d} * var(--shift))) scale(${isActive ? 1 : 0.78})`,
                 opacity: isActive ? 1 : far ? 0 : 0.6,
                 zIndex: 10 - Math.abs(d),
                 pointerEvents: far ? 'none' : 'auto',
@@ -134,6 +143,12 @@ export default function ReelCarousel({ videos }) {
           <FaChevronRight />
         </button>
       </div>
+
+      {captions && (
+        <p className={styles.caption} aria-live="polite">
+          {videos[active]?.title}
+        </p>
+      )}
 
       <div className={styles.dots}>
         {videos.map((v, i) => (

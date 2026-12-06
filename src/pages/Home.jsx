@@ -42,12 +42,16 @@ function InfoStrip() {
         <PiPhoneCall className="info__icon" />
         <div>
           <h4>Contact Information</h4>
-          <p>
-            Phone: <a href={`tel:${company.phones[0].tel}`}>{company.phones[0].label}</a> /{' '}
-            <a href={`tel:${company.phones[1].tel}`}>{company.phones[1].label}</a>
-            <br />
-            Email: <a href={`mailto:${company.email}`}>{company.email}</a>
-          </p>
+          <dl className="info__details">
+            <dt>Phone</dt>
+            <dd>
+              {company.phones.map((ph) => (
+                <a key={ph.tel} href={`tel:${ph.tel}`}>{ph.label}</a>
+              ))}
+            </dd>
+            <dt>Email</dt>
+            <dd><a href={`mailto:${company.email}`}>{company.email}</a></dd>
+          </dl>
         </div>
       </div>
       <div className="info__item">
@@ -77,8 +81,8 @@ function AboutIntro() {
       <div className="container split">
         <div className="about-collage">
           <img className="about-collage__sun" src="/images/brand/sun-animation.gif" alt="" aria-hidden />
-          <img className="about-collage__main" src="/images/about/About-Us-01.jpg" alt="SunPower technician installing a solar panel" />
-          <img className="about-collage__small" src="/images/about/About-Us-02.jpg" alt="SunPower team carrying solar panels" />
+          <img className="about-collage__main" src="/images/about/About-Us-01.jpg" alt="Sun Power technician installing a solar panel" />
+          <img className="about-collage__small" src="/images/about/About-Us-02.jpg" alt="Sun Power team carrying solar panels" />
         </div>
         <div>
           <Tag>About Us</Tag>
@@ -99,7 +103,7 @@ function AboutIntro() {
               </ul>
               <Link to="/about-us" className="btn">More About Us</Link>
             </div>
-            <img className="about-row__img" src="/images/about/About-Us-03.png" alt="SunPower directors" />
+            <img className="about-row__img" src="/images/about/About-Us-03.png" alt="Sun Power directors" />
           </div>
         </div>
       </div>
@@ -215,7 +219,7 @@ function Testimonials() {
         <Tag light>Testimonials</Tag>
         <h2 className="title">WHAT OUR CLIENTS SAY</h2>
         <p className="testimonials__lead">
-          With 7,000+ successful solar installations, our clients trust Sunpower EPC for reliable, cost-effective energy
+          With 7,000+ successful solar installations, our clients trust Sun Power EPC for reliable, cost-effective energy
           solutions. Discover how we’ve helped businesses and homeowners embrace clean energy.
         </p>
         <div className="testimonials__grid">
