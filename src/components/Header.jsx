@@ -10,7 +10,9 @@ export default function Header() {
   const productActive = products.some((p) => pathname === `/${p.slug}`)
   const progressRef = useRef(null)
 
-  useEffect(() => setOpen(false), [pathname])
+  useEffect(() => {
+    setOpen(false)
+  }, [pathname])
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 60)

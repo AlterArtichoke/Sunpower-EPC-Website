@@ -361,6 +361,19 @@ ul, ol { margin: 0; padding: 0; }
 .project__loc { font-size: 14px; color: #d4dce4; }
 @media (hover: none) { .project figcaption { transform: none; opacity: 1; } }
 
+/* Projects page: bento grid. Each row = one wide tile (2 columns) + one narrow tile,
+   with the wide tile alternating left / right. Which tiles are wide (the biggest projects)
+   is decided in Projects.jsx. */
+.projects-bento { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 320px; gap: 24px; margin-top: 10px; text-align: left; }
+.projects-bento .project { aspect-ratio: auto; height: 100%; }
+.projects-bento .project.is-wide { grid-column: span 2; }
+/* In the bento, capacity and name are always shown; the location slides in on hover */
+.projects-bento .project figcaption { transform: none; opacity: 1; padding: 80px 26px 22px; }
+.projects-bento .project__loc { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.4s ease, opacity 0.4s ease; }
+.projects-bento .project:hover .project__loc,
+.projects-bento .project:focus-within .project__loc { max-height: 40px; opacity: 1; }
+@media (hover: none) { .projects-bento .project__loc { max-height: none; opacity: 1; } }
+
 /* ---------- Stats ---------- */
 .stats__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px 60px; max-width: 1000px; margin: 40px auto 0; align-items: start; }
 .stat { background: var(--white); box-shadow: var(--shadow); border-radius: 8px; padding: 22px 16px; }
@@ -696,6 +709,8 @@ video.product__hero { display: block; aspect-ratio: 16 / 9; height: auto; backgr
   .competencies__image { margin: 0; border-radius: 0; min-height: 360px; }
   .cards, .testimonials__grid, .pillars, .team { grid-template-columns: 1fr 1fr; }
   .projects-grid { grid-template-columns: repeat(2, 1fr); }
+  .projects-bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 280px; }
+  .projects-bento .project.is-fill-tablet { grid-column: 1 / -1; }
   .stats__grid { grid-template-columns: 1fr 1fr; }
   .stat--low { margin-top: 0; }
   .product__side { position: static; }
@@ -705,6 +720,9 @@ video.product__hero { display: block; aspect-ratio: 16 / 9; height: auto; backgr
 }
 
 @media (max-width: 600px) {
+  .projects-bento { grid-template-columns: 1fr; grid-auto-rows: 240px; gap: 16px; }
+  .projects-bento .project.is-wide,
+  .projects-bento .project.is-fill-tablet { grid-column: auto; }
   .footer__bottom-inner { flex-direction: column; text-align: center; }
   .container { padding: 0 18px; }
   .cards, .testimonials__grid, .pillars, .team, .steps, .projects-grid, .projects-grid--4 { grid-template-columns: 1fr; }

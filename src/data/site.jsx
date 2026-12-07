@@ -4,7 +4,7 @@ export const company = {
   name: 'Sun Power EPC Pvt. Ltd.',
   short: 'Sun Power EPC',
   since: 2017,
-  address: 'Plot no.1, 6B, Airport road, Adipur - Gandhidham - kutch',
+  address: 'Plot no.1, 6B, Airport road, Adipur - Gandhidham, Kutch - 370201',
   email: 'sunpowerskutch@gmail.com',
   phones: [
     { label: '+91 90992 77377', tel: '+919099277377' },

@@ -71,7 +71,9 @@ export default function ReelCarousel({ videos, captions = false }) {
   }, [])
 
   // New centre video starts as "not playing" until it actually starts.
-  useEffect(() => setPlaying(false), [active])
+  useEffect(() => {
+    setPlaying(false)
+  }, [active])
 
   // Play the centre video while on screen; pause and rewind the others.
   useEffect(() => {
@@ -136,7 +138,7 @@ export default function ReelCarousel({ videos, captions = false }) {
             >
               {v.youtube ? (
                 <YouTubePlayer
-                  ref={(el) => (mediaRefs.current[i] = el)}
+                  ref={(el) => { mediaRefs.current[i] = el }}
                   id={v.youtube}
                   title={v.title}
                   vertical={!v.landscape}
@@ -147,7 +149,7 @@ export default function ReelCarousel({ videos, captions = false }) {
                 />
               ) : (
                 <video
-                  ref={(el) => (mediaRefs.current[i] = el)}
+                  ref={(el) => { mediaRefs.current[i] = el }}
                   src={`${v.src}#t=0.5`}
                   aria-label={v.title}
                   title={v.title}
@@ -206,7 +208,7 @@ export default function ReelCarousel({ videos, captions = false }) {
           <button
             key={v.src || v.youtube}
             type="button"
-            ref={(el) => (dotRefs.current[i] = el)}
+            ref={(el) => { dotRefs.current[i] = el }}
             className={`${styles.dot} ${i === active ? styles.dotActive : ''}`}
             aria-label={`Video ${i + 1} of ${n}`}
             aria-current={i === active}

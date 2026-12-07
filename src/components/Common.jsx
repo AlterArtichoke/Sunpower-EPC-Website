@@ -104,9 +104,9 @@ export function Stats() {
   )
 }
 
-export function ProjectCard({ p }) {
+export function ProjectCard({ p, className = '' }) {
   return (
-    <figure className="project">
+    <figure className={`project ${className}`}>
       <img src={p.image} alt={`${p.name} – ${p.capacity} solar installation`} loading="lazy" />
       <figcaption>
         <strong>{p.capacity}</strong>
