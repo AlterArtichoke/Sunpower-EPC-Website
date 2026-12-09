@@ -74,7 +74,7 @@ export default function ContactForm() {
       {status === 'error' && (
         <p className="form__note form__note--err" role="alert">
           Sorry, the message couldn’t be sent. Please call us on {company.phones[0].label} or email{' '}
-          <a href={`mailto:${company.email}`}>{company.email}</a>.
+          <a href={company.mailto}>{company.email}</a>.
         </p>
       )}
     </form>

@@ -17,7 +17,7 @@ export default function Footer() {
             </li>
             <li>
               <FaEnvelope />
-              <a href={`mailto:${company.email}`}>{company.email}</a>
+              <a href={company.mailto}>{company.email}</a>
             </li>
             {company.phones.map((p) => (
               <li key={p.tel}>

@@ -6,6 +6,7 @@ export const company = {
   since: 2017,
   address: 'Plot no.1, 6B, Airport road, Adipur - Gandhidham, Kutch - 370201',
   email: 'sales@sunpowerenergy.in',
+  emailSubject: 'Enquiry from website', // pre-filled subject when someone clicks the email address
   phones: [
     { label: '+91 90992 77377', tel: '+919099277377' },
     { label: '+91 99786 47864', tel: '+919978647864' },
@@ -21,6 +22,9 @@ export const company = {
   },
   aboutVideo: 'https://www.youtube.com/watch?v=MLpWrANjFbI',
 }
+
+// Email link used across the site: opens the visitor's mail app with the subject filled in
+company.mailto = `mailto:${company.email}?subject=${encodeURIComponent(company.emailSubject)}`
 
 export const products = [
   {

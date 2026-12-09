@@ -36,7 +36,7 @@ export default function Contact() {
                 <span className="icon-box"><PiEnvelopeSimple /></span>
                 <div>
                   <h4>Email Support</h4>
-                  <a href={`mailto:${company.email}`}>{company.email}</a>
+                  <a href={company.mailto}>{company.email}</a>
                 </div>
               </li>
             </ul>

@@ -50,7 +50,7 @@ function InfoStrip() {
               ))}
             </dd>
             <dt>Email</dt>
-            <dd><a href={`mailto:${company.email}`}>{company.email}</a></dd>
+            <dd><a href={company.mailto}>{company.email}</a></dd>
           </dl>
         </div>
       </div>
